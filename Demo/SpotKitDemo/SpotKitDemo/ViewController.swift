@@ -33,7 +33,26 @@ class ViewController: UIViewController {
 
 
     @objc func demoButtonAction() {
-        hello()
+        guard let window = view.window else { return }
+        
+        let overlayView = UIView()
+        overlayView.backgroundColor = .black.withAlphaComponent(0.3)
+        overlayView.translatesAutoresizingMaskIntoConstraints = false
+        overlayView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(removeOverlay(_:))))
+        
+        window.addSubview(overlayView)
+        
+        NSLayoutConstraint.activate([
+            overlayView.topAnchor.constraint(equalTo: window.topAnchor),
+            overlayView.bottomAnchor.constraint(equalTo: window.bottomAnchor),
+            overlayView.leadingAnchor.constraint(equalTo: window.leadingAnchor),
+            overlayView.trailingAnchor.constraint(equalTo: window.trailingAnchor)
+        ])
+    }
+    
+    @objc func removeOverlay(_ sender: UITapGestureRecognizer) {
+        guard let overlay = sender.view else { return }
+        overlay.removeFromSuperview()
     }
 }
 
